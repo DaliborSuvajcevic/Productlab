@@ -1,6 +1,7 @@
 /* Site copy. English is the default language, Serbian is available through the EN / SR switch. */
 const I18N = {
   en: {
+    stage_label: `Campaign visuals`, tab_hero: `Hero`, tab_input: `Input`, tab_life: `Lifestyle`, tab_flat: `Flatlay`, tab_ad: `Ad`, f_pkg_opt: `Not sure yet`, lb_prev: `Previous`, lb_next: `Next`,
     meta_desc: `PRODUCT LAB: a premium AI creative studio for product photography, ads and social media content.`,
     aria_home: `Product Lab home`,
     aria_nav: `Main navigation`,
@@ -113,6 +114,7 @@ const I18N = {
     mail_none: `Not selected`
   },
   sr: {
+    stage_label: `Vizuali kampanje`, tab_hero: `Hero`, tab_input: `Original`, tab_life: `Lifestyle`, tab_flat: `Flatlay`, tab_ad: `Reklama`, f_pkg_opt: `Još nisam siguran`, lb_prev: `Prethodna`, lb_next: `Sledeća`,
     meta_desc: `PRODUCT LAB: premium AI creative studio za produkt fotografiju, oglase i social media sadržaj.`,
     aria_home: `Product Lab početna`,
     aria_nav: `Glavna navigacija`,

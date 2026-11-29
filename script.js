@@ -52,6 +52,10 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
 });
 
 if (menuToggle && nav) {
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) { menuToggle.click(); menuToggle.focus(); }
+  });
+
   menuToggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', String(open));
@@ -67,34 +71,60 @@ if (menuToggle && nav) {
   });
 }
 
-/* Portfolio lightbox */
+/* Hero stage: one product, several campaign outputs */
+const stageImage = document.getElementById('stageImage');
+document.querySelectorAll('.stage-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.stage-tab').forEach(other => other.setAttribute('aria-pressed', String(other === tab)));
+    stageImage.src = tab.dataset.src;
+    stageImage.dataset.i18nAttr = `alt:${tab.dataset.alt}`;
+    stageImage.alt = t(tab.dataset.alt);
+    stageImage.classList.toggle('contain', !tab.dataset.src.endsWith('hero-wide.webp'));
+  });
+});
+
+/* Portfolio lightbox: native dialog (focus handling and Escape built in), arrows and swipe */
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightboxImage');
-const closeLightboxButton = document.querySelector('.lightbox-close');
+const shots = [...document.querySelectorAll('[data-lightbox]')];
+let shotIndex = 0;
 
-const closeLightbox = () => {
-  if (!lightbox) return;
-  lightbox.classList.remove('open');
-  lightbox.setAttribute('aria-hidden', 'true');
-};
+function showShot(index) {
+  shotIndex = (index + shots.length) % shots.length;
+  lightboxImage.src = shots[shotIndex].dataset.lightbox;
+  lightboxImage.alt = shots[shotIndex].querySelector('img')?.alt || t('portfolio_visual');
+}
 
-if (lightbox && lightboxImage) {
-  document.querySelectorAll('[data-lightbox]').forEach(button => {
-    button.addEventListener('click', () => {
-      lightboxImage.src = button.dataset.lightbox;
-      lightboxImage.alt = button.querySelector('img')?.alt || t('portfolio_visual');
-      lightbox.classList.add('open');
-      lightbox.setAttribute('aria-hidden', 'false');
-    });
+if (lightbox && lightboxImage && typeof lightbox.showModal === 'function') {
+  shots.forEach((button, index) => {
+    button.addEventListener('click', () => { showShot(index); lightbox.showModal(); });
   });
+  lightbox.querySelector('.lb-close').addEventListener('click', () => lightbox.close());
+  lightbox.querySelector('.lb-prev').addEventListener('click', () => showShot(shotIndex - 1));
+  lightbox.querySelector('.lb-next').addEventListener('click', () => showShot(shotIndex + 1));
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showShot(shotIndex - 1);
+    if (event.key === 'ArrowRight') showShot(shotIndex + 1);
+  });
+  let touchX = null;
+  lightbox.addEventListener('touchstart', event => { touchX = event.touches.length === 1 ? event.touches[0].clientX : null; }, { passive: true });
+  lightbox.addEventListener('touchend', event => {
+    if (touchX === null) return;
+    const dx = event.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) showShot(shotIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}
 
-  closeLightboxButton?.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', event => {
-    if (event.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeLightbox();
-  });
+/* Mobile call to action: visible after the hero, hidden while pricing or the form is on screen */
+const dock = document.querySelector('.dock');
+if (dock && 'IntersectionObserver' in window) {
+  const covering = new Set();
+  const dockObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => covering[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+    dock.classList.toggle('visible', covering.size === 0);
+  }, { rootMargin: '-80px 0px 0px 0px' });
+  document.querySelectorAll('.hero, #pricing, #contact, .footer').forEach(el => dockObserver.observe(el));
 }
 
 /* Reveal elements when they enter the viewport */
@@ -106,7 +136,7 @@ if ('IntersectionObserver' in window) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.05 });
 
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
 } else {

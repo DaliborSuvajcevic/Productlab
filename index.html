@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PRODUCT LAB: a premium AI creative studio for product photography, ads and social media content.">
-  <meta name="theme-color" content="#0b0b0b"><title>PRODUCT LAB</title>
+  <meta name="theme-color" content="#111111"><title>PRODUCT LAB</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="PRODUCT LAB">
   <meta property="og:description" content="One product. Full campaign. Premium AI visuals for your webshop, Instagram and ads.">
@@ -16,39 +16,16 @@
   <meta property="og:locale:alternate" content="sr_RS">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261117">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261129">
 
-<link rel="icon" type="image/png" href="assets/favicon-crown.png">
+<script>document.documentElement.classList.add('js')</script>
+  <link rel="preload" as="image" href="assets/hero-wide.webp">
+  <link rel="icon" type="image/png" href="assets/favicon-crown.png">
 
-
-  <style>
-    .pricing { background: #f7f5f0; }
-    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:45px; }
-    .price-card { position:relative; padding:36px 30px 30px; background:#fff; border:1px solid rgba(20,20,20,.12); min-height:470px; display:flex; flex-direction:column; }
-    .price-card.featured { background:#171717; color:#fff; border-color:#171717; transform:translateY(-10px); }
-    .price-label { font-size:11px; letter-spacing:.18em; font-weight:700; opacity:.65; }
-    .price { font-size:48px; line-height:1; margin:18px 0 14px; font-weight:600; letter-spacing:-.04em; }
-    .price small { font-size:11px; letter-spacing:.12em; text-transform:uppercase; opacity:.55; }
-    .price-card p { opacity:.68; line-height:1.65; min-height:55px; }
-    .price-card ul { list-style:none; padding:0; margin:20px 0 30px; border-top:1px solid rgba(20,20,20,.12); }
-    .price-card.featured ul { border-color:rgba(255,255,255,.16); }
-    .price-card li { padding:11px 0; border-bottom:1px solid rgba(20,20,20,.10); font-size:14px; }
-    .price-card.featured li { border-color:rgba(255,255,255,.12); }
-    .price-card li::before { content:'✓'; margin-right:10px; opacity:.55; }
-    .price-card .btn { margin-top:auto; text-align:center; }
-    .btn-outline { display:inline-flex; justify-content:center; align-items:center; gap:10px; padding:14px 20px; border:1px solid currentColor; color:inherit; text-decoration:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
-    .popular { position:absolute; top:0; right:0; padding:8px 13px; background:var(--gold); color:#111; font-size:9px; font-weight:800; letter-spacing:.12em; }
-    .custom-package { margin-top:18px; padding:28px 30px; border:1px solid rgba(20,20,20,.12); display:flex; justify-content:space-between; align-items:center; gap:30px; }
-    .custom-package h3 { margin:6px 0; font-size:22px; }
-    .custom-package p { margin:0; opacity:.65; }
-    .pricing-note { margin-top:18px; font-size:11px; opacity:.5; line-height:1.6; }
-    @media (max-width:850px) { .pricing-grid { grid-template-columns:1fr; } .price-card.featured { transform:none; } .custom-package { flex-direction:column; align-items:flex-start; } }
-  </style>
 
 </head>
 <body>
-  <div class="noise"></div>
   <header class="site-header">
     <a class="logo" href="#top" aria-label="Product Lab home" data-i18n-attr="aria-label:aria_home">
       <img class="logo-crown" src="assets/crown-logo.png" alt="" width="315" height="272">
@@ -70,66 +47,98 @@
   </header>
 
   <main id="top">
-    <section class="hero section-pad">
-      <div class="hero-copy reveal">
+    <section class="hero wrap">
+      <div class="hero-copy">
         <p class="eyebrow">AI CREATIVE STUDIO / E-COMMERCE</p>
         <h1 data-i18n-html="hero_title">One product.<br><em>Full campaign.</em></h1>
         <p class="lead" data-i18n="hero_lead">We turn your existing product photos into premium visuals for your webshop, Instagram, ads and short video.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#work" data-i18n="hero_view">View work</a>
-          <a class="text-link" href="#contact" data-i18n-html="hero_have">Have a product? <span>→</span></a>
+          <a class="btn btn-gold" href="#contact" data-i18n-html="pk_btn">Start a project <span>→</span></a>
+          <a class="btn btn-line" href="#work" data-i18n="hero_view">View work</a>
         </div>
-        <div class="hero-meta"><span>PRODUCT</span><span>ADS</span><span>SOCIAL</span><span>VIDEO</span></div>
       </div>
-      <div class="hero-visual reveal delay-1">
-        <div class="hero-frame">
-          <img src="assets/hero-wide.webp" alt="The Golden Circle premium pen, hero visual" data-i18n-attr="alt:alt_hero" loading="eager">
-          <div class="frame-label">CASE STUDY 01 <span>THE GOLDEN CIRCLE</span></div>
+      <div class="stage">
+        <figure class="stage-view">
+          <img id="stageImage" src="assets/hero-wide.webp" alt="The Golden Circle premium pen, hero visual" data-i18n-attr="alt:alt_hero" width="1672" height="941">
+          <figcaption>CASE STUDY 01 <span>THE GOLDEN CIRCLE</span></figcaption>
+        </figure>
+        <div class="stage-tabs" role="group" aria-label="Campaign visuals" data-i18n-attr="aria-label:stage_label">
+          <button type="button" class="stage-tab" aria-pressed="true" data-src="assets/hero-wide.webp" data-alt="alt_hero">
+            <img src="assets/hero-wide.webp" alt="" width="1672" height="941"><span data-i18n="tab_hero">Hero</span>
+          </button>
+          <button type="button" class="stage-tab" aria-pressed="false" data-src="assets/original.webp" data-alt="alt_original">
+            <img src="assets/original.webp" alt="" width="932" height="1600"><span data-i18n="tab_input">Input</span>
+          </button>
+          <button type="button" class="stage-tab" aria-pressed="false" data-src="assets/lifestyle.webp" data-alt="alt_lifestyle">
+            <img src="assets/lifestyle.webp" alt="" width="957" height="1643"><span data-i18n="tab_life">Lifestyle</span>
+          </button>
+          <button type="button" class="stage-tab" aria-pressed="false" data-src="assets/flatlay.webp" data-alt="alt_flatlay">
+            <img src="assets/flatlay.webp" alt="" width="1312" height="1199"><span data-i18n="tab_flat">Flatlay</span>
+          </button>
+          <button type="button" class="stage-tab" aria-pressed="false" data-src="assets/ad-square.webp" data-alt="alt_adsq">
+            <img src="assets/ad-square.webp" alt="" width="1254" height="1254"><span data-i18n="tab_ad">Ad</span>
+          </button>
         </div>
-        <div class="orb"></div>
       </div>
     </section>
 
-    <section class="statement section-pad">
+    <section class="statement wrap reveal">
       <p class="eyebrow">THE IDEA</p>
       <h2 data-i18n-html="idea_title">We don't sell "AI images."<br><span>We sell content that gives a product its value.</span></h2>
     </section>
 
-    <section id="work" class="work section-pad">
+    <section id="work" class="work wrap">
       <div class="section-heading reveal">
         <div><p class="eyebrow">CASE STUDY 01</p><h2>The Golden Circle</h2></div>
         <p data-i18n="work_intro">From a single basic photo to a complete visual system for the product.</p>
       </div>
 
-      <div class="input-card reveal">
-        <div class="input-copy"><span class="step">01</span><div><h3>THE INPUT</h3><p data-i18n="input_p">The original product as starting material.</p></div></div>
-        <button class="image-button" data-lightbox="assets/original.webp" aria-label="Open original photo" data-i18n-attr="aria-label:aria_open_original"><img src="assets/original.webp" alt="Original photo of The Golden Circle pen" data-i18n-attr="alt:alt_original"></button>
+      <div class="transform reveal">
+        <figure class="before">
+          <button class="image-button" data-lightbox="assets/original.webp" aria-label="Open original photo" data-i18n-attr="aria-label:aria_open_original"><img src="assets/original.webp" alt="Original photo of The Golden Circle pen" data-i18n-attr="alt:alt_original" width="932" height="1600" loading="lazy"></button>
+          <figcaption><span class="tag">01</span><h3>THE INPUT</h3><p data-i18n="input_p">The original product as starting material.</p></figcaption>
+        </figure>
+        <span class="transform-arrow" aria-hidden="true">→</span>
+        <figure class="after">
+          <button class="image-button" data-lightbox="assets/hero-display.webp"><img src="assets/hero-display.webp" alt="Final premium hero visual for The Golden Circle" data-i18n-attr="alt:alt_final" width="957" height="1643" loading="lazy"></button>
+          <figcaption><span class="tag">08 / FINAL HERO</span><h3>Ready for the brand.</h3></figcaption>
+        </figure>
       </div>
 
-      <div class="work-grid">
-        <article class="work-card tall reveal"><button class="image-button" data-lightbox="assets/lifestyle.webp"><img src="assets/lifestyle.webp" alt="Lifestyle photo of the pen on a luxury desk" data-i18n-attr="alt:alt_lifestyle" loading="lazy"></button><div class="card-copy"><span>02 / LIFESTYLE</span><h3 data-i18n="c2_t">Product in context.</h3><p data-i18n="c2_p">A visual that shows where and how the product lives.</p></div></article>
-        <article class="work-card reveal delay-1"><button class="image-button" data-lightbox="assets/product-display.webp"><img src="assets/product-display.webp" alt="Detailed product presentation of the pen" data-i18n-attr="alt:alt_detail" loading="lazy"></button><div class="card-copy"><span>03 / PRODUCT DETAIL</span><h3 data-i18n="c3_t">Details that sell.</h3><p data-i18n="c3_p">Form, material, logo and finish.</p></div></article>
-        <article class="work-card reveal delay-2"><button class="image-button" data-lightbox="assets/flatlay.webp"><img src="assets/flatlay.webp" alt="Premium flatlay of The Golden Circle product" data-i18n-attr="alt:alt_flatlay" loading="lazy"></button><div class="card-copy"><span>04 / FLATLAY</span><h3>Brand environment.</h3><p data-i18n="c4_p">The product placed in a premium everyday setting.</p></div></article>
+      <div class="rail reveal">
+          <article class="shot" style="--r:0.582">
+            <button class="image-button" data-lightbox="assets/lifestyle.webp"><img src="assets/lifestyle.webp" alt="Lifestyle photo of the pen on a luxury desk" data-i18n-attr="alt:alt_lifestyle" width="957" height="1643" loading="lazy"></button>
+            <span class="tag">02 / LIFESTYLE</span><h3 data-i18n="c2_t">Product in context.</h3><p data-i18n="c2_p">A visual that shows where and how the product lives.</p>
+          </article>
+          <article class="shot" style="--r:0.582">
+            <button class="image-button" data-lightbox="assets/product-display.webp"><img src="assets/product-display.webp" alt="Detailed product presentation of the pen" data-i18n-attr="alt:alt_detail" width="957" height="1643" loading="lazy"></button>
+            <span class="tag">03 / PRODUCT DETAIL</span><h3 data-i18n="c3_t">Details that sell.</h3><p data-i18n="c3_p">Form, material, logo and finish.</p>
+          </article>
+          <article class="shot" style="--r:1.094">
+            <button class="image-button" data-lightbox="assets/flatlay.webp"><img src="assets/flatlay.webp" alt="Premium flatlay of The Golden Circle product" data-i18n-attr="alt:alt_flatlay" width="1312" height="1199" loading="lazy"></button>
+            <span class="tag">04 / FLATLAY</span><h3>Brand environment.</h3><p data-i18n="c4_p">The product placed in a premium everyday setting.</p>
+          </article>
       </div>
 
-      <div class="feature-grid">
-        <article class="feature-card reveal"><button class="image-button" data-lightbox="assets/ad-vertical.webp"><img src="assets/ad-vertical.webp" alt="Vertical ad creative for The Golden Circle" data-i18n-attr="alt:alt_adv" loading="lazy"></button><div class="feature-overlay"><span>05 / AD CREATIVE</span><h3 data-i18n="c5_t">From product to offer.</h3><p data-i18n="c5_p">Benefit + context + CTA in one visual.</p></div></article>
-        <article class="feature-card reveal delay-1"><button class="image-button" data-lightbox="assets/ad-square.webp"><img src="assets/ad-square.webp" alt="Square ad for The Golden Circle" data-i18n-attr="alt:alt_adsq" loading="lazy"></button><div class="feature-overlay"><span>06 / STATIC AD</span><h3 data-i18n="c6_t">A visual for the feed.</h3><p data-i18n="c6_p">Creative ready for social and performance testing.</p></div></article>
+      <div class="rail reveal">
+          <article class="shot" style="--r:0.563">
+            <button class="image-button" data-lightbox="assets/ad-vertical.webp"><img src="assets/ad-vertical.webp" alt="Vertical ad creative for The Golden Circle" data-i18n-attr="alt:alt_adv" width="941" height="1672" loading="lazy"></button>
+            <span class="tag">05 / AD CREATIVE</span><h3 data-i18n="c5_t">From product to offer.</h3><p data-i18n="c5_p">Benefit + context + CTA in one visual.</p>
+          </article>
+          <article class="shot" style="--r:1.000">
+            <button class="image-button" data-lightbox="assets/ad-square.webp"><img src="assets/ad-square.webp" alt="Square ad for The Golden Circle" data-i18n-attr="alt:alt_adsq" width="1254" height="1254" loading="lazy"></button>
+            <span class="tag">06 / STATIC AD</span><h3 data-i18n="c6_t">A visual for the feed.</h3><p data-i18n="c6_p">Creative ready for social and performance testing.</p>
+          </article>
       </div>
 
       <div class="carousel-case reveal">
-        <div class="carousel-copy"><span>07 / CAROUSEL</span><h3 data-i18n-html="c7_t">One product.<br>Many reasons to buy.</h3><p data-i18n="c7_p">A carousel turns product features into a structured sales story.</p><a href="#contact" class="text-link" data-i18n-html="c7_link">Let's do the same for your product <span>→</span></a></div>
-        <button class="image-button carousel-image" data-lightbox="assets/carousel.webp"><img src="assets/carousel.webp" alt="Carousel ad for The Golden Circle" data-i18n-attr="alt:alt_carousel" loading="lazy"></button>
-      </div>
-
-      <div class="final-hero reveal">
-        <button class="image-button" data-lightbox="assets/hero-display.webp"><img src="assets/hero-display.webp" alt="Final premium hero visual for The Golden Circle" data-i18n-attr="alt:alt_final" loading="lazy"></button>
-        <div class="final-caption"><span>08 / FINAL HERO</span><strong>Ready for the brand.</strong></div>
+        <div class="carousel-copy"><span class="tag">07 / CAROUSEL</span><h3 data-i18n-html="c7_t">One product.<br>Many reasons to buy.</h3><p data-i18n="c7_p">A carousel turns product features into a structured sales story.</p><a href="#contact" class="text-link" data-i18n-html="c7_link">Let's do the same for your product <span>→</span></a></div>
+        <button class="image-button" data-lightbox="assets/carousel.webp"><img src="assets/carousel.webp" alt="Carousel ad for The Golden Circle" data-i18n-attr="alt:alt_carousel" width="1536" height="1024" loading="lazy"></button>
       </div>
     </section>
 
 
-    <section id="pricing" class="pricing section-pad">
+    <section id="pricing" class="pricing band-cream"><div class="wrap">
       <div class="section-heading reveal">
         <div><p class="eyebrow">CONTENT PACKAGES</p><h2 data-i18n="pk_h2">Choose your content level.</h2></div>
         <p data-i18n="pk_intro">One product or a complete campaign. Choose the package that fits your current need.</p>
@@ -180,9 +189,9 @@
         <a class="text-link package-btn" href="#contact" data-package="CUSTOM" data-i18n-html="custom_link">Request a custom offer <span>→</span></a>
       </div>
       <p class="pricing-note" data-i18n="pk_note">All prices are in euros. For more products or larger campaigns we prepare an individual quote.</p>
-    </section>
+    </div></section>
 
-    <section id="services" class="services section-pad dark-section">
+    <section id="services" class="services wrap">
       <div class="section-heading reveal"><div><p class="eyebrow">WHAT WE BUILD</p><h2 data-i18n-html="sv_h2">A creative system,<br>not just one image.</h2></div><p data-i18n="sv_intro">From one input we build a set of assets that works across the entire funnel.</p></div>
       <div class="service-grid">
         <article class="service reveal"><span>01</span><h3>Product Visuals</h3><p data-i18n="sv1_p">Product shot, lifestyle, hero, flatlay, detail and premium scenes.</p></article>
@@ -192,7 +201,7 @@
       </div>
     </section>
 
-    <section id="process" class="process section-pad">
+    <section id="process" class="process wrap">
       <div class="section-heading reveal"><div><p class="eyebrow">HOW IT WORKS</p><h2 data-i18n="pr_h2">A simple process.</h2></div></div>
       <div class="process-grid">
         <div class="process-step reveal"><span>01</span><h3 data-i18n="pr1_t">You send the product</h3><p data-i18n="pr1_p">Photos, logo and basic product information.</p></div>
@@ -202,18 +211,20 @@
       </div>
     </section>
 
-    <section id="contact" class="contact section-pad dark-section">
-      <div class="contact-inner reveal">
+    <section id="contact" class="contact">
+      <div class="contact-inner wrap reveal">
+        <div class="contact-intro">
         <p class="eyebrow">START A PROJECT</p>
         <h2 data-i18n-html="ct_h2">You have the product.<br><em>We build the campaign.</em></h2>
         <p class="lead" data-i18n="ct_lead">Send the basic details. You will get a proposed creative direction and the next steps.</p>
+        </div>
         <form id="contactForm" class="contact-form">
-          <label><span data-i18n="f_name">Name / brand</span><input id="name" name="name" type="text" placeholder="Your name or brand name" data-i18n-attr="placeholder:f_name_ph" required></label>
-          <label><span>Email</span><input id="email" name="email" type="email" placeholder="email@brand.com" required></label>
-          <label><span data-i18n="f_pkg">Selected package</span><input id="selected-package" name="package" type="text" placeholder="Choose a package above" data-i18n-attr="placeholder:f_pkg_ph" readonly></label>
+          <label><span data-i18n="f_name">Name / brand</span><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name or brand name" data-i18n-attr="placeholder:f_name_ph" required></label>
+          <label><span>Email</span><input id="email" name="email" type="email" autocomplete="email" placeholder="email@brand.com" required></label>
+          <label><span data-i18n="f_pkg">Selected package</span><select id="selected-package" name="package"><option value="" data-i18n="f_pkg_opt">Not sure yet</option><option value="TRIAL 30€">TRIAL 30€</option><option value="START 70€">START 70€</option><option value="MONTHLY 130€">MONTHLY 130€</option><option value="CUSTOM">CUSTOM</option></select></label>
           <label><span data-i18n="f_msg">What do you sell?</span><textarea id="message" name="message" rows="4" placeholder="E.g. women's handbags, 12 products..." data-i18n-attr="placeholder:f_msg_ph"></textarea></label>
           <button class="btn btn-gold" type="submit" data-i18n-html="f_send">Send inquiry <span>→</span></button>
-          <p class="form-note" data-i18n="f_note">Your email app will open with a prepared message. Nothing is stored on the site.</p>
+          <p class="form-note" aria-live="polite" data-i18n="f_note">Your email app will open with a prepared message. Nothing is stored on the site.</p>
         </form>
         <div class="instagram-contact">
           <span class="instagram-copy" data-i18n="ig_copy">Prefer Instagram?</span>
@@ -229,9 +240,16 @@
 
    <footer class="footer"><span class="footer-brand"><img class="logo-crown" src="assets/crown-logo.png" alt="" width="315" height="272" loading="lazy">PRODUCT LAB</span><span>The Golden Circle © 2026</span><a href="#top" data-i18n="back_top">Back to top ↑</a></footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" aria-label="Close" data-i18n-attr="aria-label:lb_close">×</button><img id="lightboxImage" src="" alt=""></div>
+  <a class="dock" href="#contact" data-i18n-html="pk_btn">Start a project <span>→</span></a>
+
+  <dialog class="lightbox" id="lightbox">
+    <button type="button" class="lb-btn lb-close" aria-label="Close" data-i18n-attr="aria-label:lb_close">×</button>
+    <button type="button" class="lb-btn lb-prev" aria-label="Previous" data-i18n-attr="aria-label:lb_prev">‹</button>
+    <img id="lightboxImage" alt="">
+    <button type="button" class="lb-btn lb-next" aria-label="Next" data-i18n-attr="aria-label:lb_next">›</button>
+  </dialog>
   <script src="emailjs-config.js?v=20261119"></script>
-  <script src="i18n.js?v=20261118"></script>
-  <script src="script.js?v=20261118"></script>
+  <script src="i18n.js?v=20261129"></script>
+  <script src="script.js?v=20261129"></script>
 </body>
 </html>
