@@ -125,6 +125,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;text-wrap:bala
 .service>span,.process-step>span{color:var(--gold);font-family:var(--serif);font-style:italic;font-size:20px}
 .service h3{margin:0;font-size:clamp(24px,2.8vw,36px)}
 .service p{margin:0;color:var(--muted)}
+.service .text-link{display:flex;width:max-content;margin-top:6px;color:var(--text)}
 
 /* Process timeline */
 .process{padding-bottom:var(--gap)}
