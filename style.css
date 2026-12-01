@@ -229,9 +229,7 @@ body:has(.lightbox[open]){overflow:hidden}
   .js .reveal{opacity:1;transform:none}
 }
 .hero h1{font-size:clamp(44px,5.1vw,76px)}
-.hero h1 em{white-space:nowrap}
 .stage-tab img[src$="original.webp"]{object-fit:contain;background:#fff}
 @media(max-width:960px) and (min-width:600px){.hero h1{font-size:68px}}
 @media(max-width:480px){.hero h1{font-size:43px}}
 @media(max-width:359px){.hero h1{font-size:37px}.hero-actions{flex-wrap:wrap}.hero-actions .btn{flex:1 1 100%}.logo{letter-spacing:.16em}}
-@media(max-width:960px){.hero h1 em{white-space:normal}}
